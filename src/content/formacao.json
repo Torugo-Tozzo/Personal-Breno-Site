@@ -1,12 +1,28 @@
 {
   "graduacao": [
-    { "curso": "Bacharelado em Educação Física", "instituicao": "___", "ano": "____" }
+    {
+      "curso": "Bacharelado em Educação Física",
+      "instituicao": "___",
+      "ano": "____"
+    }
   ],
   "especializacoes": [
-    { "curso": "Pós-graduação em ___", "instituicao": "___", "ano": "____" }
+    {
+      "curso": "Mestrado em Ciências",
+      "instituicao": "EEFERP/USP",
+      "ano": "____"
+    },
+    {
+      "curso": "MBA em Gestão de Pessoas",
+      "instituicao": "USP/ESALQ",
+      "ano": "____"
+    }
   ],
   "cursos": [
-    { "curso": "Curso de ___", "instituicao": "___", "ano": "____" },
-    { "curso": "Certificação em ___", "instituicao": "___", "ano": "____" }
+    {
+      "curso": "Curso de ___",
+      "instituicao": "___",
+      "ano": "____"
+    }
   ]
 }

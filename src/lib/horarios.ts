@@ -36,5 +36,5 @@ export const atualizadoEm = (() => {
 
 export function mensagem(diaNome: string, hora: string) {
   const artigo = diaNome === 'sábado' ? 'no' : 'na';
-  return `Oi Breno! Vi que tu tem horário livre ${artigo} ${diaNome} às ${horaFalada(hora)}, ainda tá disponível?`;
+  return `Oi Breno! Vi que você tem horário livre ${artigo} ${diaNome} às ${horaFalada(hora)}, ainda tá disponível?`;
 }

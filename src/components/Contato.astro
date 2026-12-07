@@ -1,7 +1,7 @@
 ---
 import Icone from './Icone.astro';
 import Logo from './Logo.astro';
-import { site, waLink, pendente } from '../lib/site';
+import { site, waLink, pendente, crefOk } from '../lib/site';
 const redes = [
   { nome: 'whatsapp', rotulo: 'WhatsApp', href: waLink() },
   { nome: 'instagram', rotulo: 'Instagram', href: site.instagram },
@@ -12,7 +12,7 @@ const ano = new Date().getFullYear();
 <section id="contato" class="secao">
   <div class="container-site rounded-[2rem] bg-off px-6 py-16 text-center sm:px-12 md:py-24" data-revelar>
     <h2 class="text-4xl font-extrabold sm:text-6xl">Bora começar?</h2>
-    <p class="mx-auto mt-5 max-w-md text-lg">Me chama no WhatsApp, conta teu objetivo e a gente marca tua avaliação.</p>
+    <p class="mx-auto mt-5 max-w-md text-lg">Me chama no WhatsApp, conte seu objetivo e a gente marca sua avaliação.</p>
     <a href={waLink()} target="_blank" rel="noopener" class="btn-primario mt-9 min-h-14 px-8 text-base" data-wa="contato">
       <Icone nome="whatsapp" class="size-6" /> Chamar no WhatsApp
     </a>
@@ -33,7 +33,7 @@ const ano = new Date().getFullYear();
   <div class="container-site flex flex-col items-center justify-between gap-4 text-sm text-suave md:flex-row">
     <div class="flex items-center gap-3">
       <Logo />
-      <span>{site.nome} · CREF {site.cref}</span>
+      <span>{site.nome}{crefOk && ` · CREF ${site.cref}`}</span>
     </div>
     <p>
       © {ano} · Site por <a href={site.creditoDev.url} target="_blank" rel="noopener" class="underline underline-offset-4 hover:text-tinta">{site.creditoDev.nome}</a>

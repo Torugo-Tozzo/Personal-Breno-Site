@@ -4,7 +4,7 @@ import sitemap from '@astrojs/sitemap';
 import tailwindcss from '@tailwindcss/vite';
 
 export default defineConfig({
-  site: 'https://breno-personal.pages.dev',
+  site: 'https://breno-personal-site.pages.dev',
   integrations: [sitemap()],
   vite: { plugins: [tailwindcss()] },
 });

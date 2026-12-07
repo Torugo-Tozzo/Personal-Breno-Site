@@ -3,12 +3,12 @@ import '@fontsource-variable/manrope';
 import '@fontsource-variable/inter';
 import '../styles/global.css';
 import manropeWoff2 from '@fontsource-variable/manrope/files/manrope-latin-wght-normal.woff2?url';
-import { site, textoSobre, pendente } from '../lib/site';
+import { site, textoSobre, pendente, crefOk } from '../lib/site';
 import locais from '../content/locais.json';
 
 const cidade = pendente(site.cidade) ? '' : site.cidade;
 const titulo = `${site.nome} | ${site.titulo}${cidade ? ` em ${cidade}` : ''}`;
-const descricao = `${site.hero.frase} ${site.titulo}${cidade ? ` em ${cidade}` : ''}, CREF ${site.cref}. Treino na academia ou em casa. Chama no WhatsApp.`;
+const descricao = `${site.hero.frase} ${site.titulo}${cidade ? ` em ${cidade}` : ''}${crefOk ? `, CREF ${site.cref}` : ''}. Treino na academia ou em casa. Chama no WhatsApp.`;
 const url = new URL(Astro.url.pathname, Astro.site);
 const og = new URL('/og.jpg', Astro.site);
 

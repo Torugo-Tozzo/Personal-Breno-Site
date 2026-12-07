@@ -21,7 +21,6 @@
   "devDependencies": {
     "@astrojs/check": "^0.9.12",
     "@types/leaflet": "^1.9.23",
-    "typescript": "^6.0.3",
-    "wrangler": "^4.171.1"
+    "typescript": "^6.0.3"
   }
 }

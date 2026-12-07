@@ -48,8 +48,8 @@ ex.: `"breno/hero.jpg"`. Se o arquivo não existir, o build falha com uma mensag
 
 ## Deploy (Cloudflare Pages)
 
-1. Cloudflare → Workers & Pages → Create → Pages → conectar o repositório do GitHub
-2. Nome do projeto: `breno-personal` (gera `breno-personal.pages.dev`)
+1. Abrir https://dash.cloudflare.com/?to=/:account/pages/new (o botão "Criar aplicativo" puxa pra Workers) → conectar o repositório do GitHub
+2. Projeto: `breno-personal-site` → `breno-personal-site.pages.dev` (já criado)
 3. Framework preset: Astro · Build command: `npm run build` · Output: `dist`
 4. Node: o arquivo `.node-version` (24) já fixa a versão; Astro 7 exige Node ≥ 22
 5. Cada push na `main` faz deploy automático

@@ -1,19 +1,21 @@
 ---
 import formacao from '../content/formacao.json';
-import { site } from '../lib/site';
+import { site, pendente, crefOk } from '../lib/site';
+type Item = { curso: string; instituicao: string; ano?: string };
+const ok = (i: Item) => !pendente(i.curso) && !pendente(i.instituicao);
 const grupos = [
-  { titulo: 'Graduação', itens: formacao.graduacao },
-  { titulo: 'Pós e especializações', itens: formacao.especializacoes },
-  { titulo: 'Cursos e certificações', itens: formacao.cursos },
+  { titulo: 'Graduação', itens: formacao.graduacao.filter(ok) },
+  { titulo: 'Pós-graduação', itens: formacao.especializacoes.filter(ok) },
+  { titulo: 'Cursos e certificações', itens: formacao.cursos.filter(ok) },
 ].filter((g) => g.itens.length);
 ---
 <section id="formacao" class="secao">
   <div class="container-site">
     <div class="max-w-2xl" data-revelar>
       <p class="rotulo">Formação</p>
-      <h2 class="titulo-secao">Base sólida pra cuidar de ti.</h2>
+      <h2 class="titulo-secao">Base científica pra cuidar de você.</h2>
     </div>
-    <div class="mt-12 grid gap-5 md:grid-cols-3">
+    <div class:list={['mt-12 grid gap-5', grupos.length >= 3 ? 'md:grid-cols-3' : 'md:grid-cols-2']}>
       {grupos.map((g) => (
         <div class="rounded-3xl border border-linha bg-white p-7" data-revelar>
           <h3 class="text-lg font-bold">{g.titulo}</h3>
@@ -21,18 +23,18 @@ const grupos = [
             {g.itens.map((i) => (
               <li>
                 <p class="font-medium text-tinta">{i.curso}</p>
-                <p class="mt-0.5 text-sm text-suave">{i.instituicao} · {i.ano}</p>
+                <p class="mt-0.5 text-sm text-suave">{i.instituicao}{!pendente(i.ano) && ` · ${i.ano}`}</p>
               </li>
             ))}
           </ul>
         </div>
       ))}
     </div>
-    <p class="mt-8 text-sm text-suave" data-revelar>
+    {crefOk && <p class="mt-8 text-sm text-suave" data-revelar>
       Registro profissional: <strong class="font-semibold text-tinta">CREF {site.cref}</strong>
       {site.crefVerificacao && (
         <> · <a href={site.crefVerificacao} target="_blank" rel="noopener" class="underline underline-offset-4 hover:text-tinta">verificar registro</a></>
       )}
-    </p>
+    </p>}
   </div>
 </section>

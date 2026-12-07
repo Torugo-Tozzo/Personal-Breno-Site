@@ -1,8 +1,0 @@
-{
-  // Deploy como Worker com arquivos estáticos (Cloudflare Workers Builds).
-  // O build do Astro gera dist/ e o Worker só serve esses arquivos.
-  "$schema": "node_modules/wrangler/config-schema.json",
-  "name": "breno-personal",
-  "compatibility_date": "2026-12-01",
-  "assets": { "directory": "./dist" }
-}

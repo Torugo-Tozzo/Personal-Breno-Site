@@ -20,4 +20,7 @@ export function textoSobre(hex: string): '#111111' | '#FFFFFF' {
 /** Placeholder ainda não preenchido ("___", "____"). */
 export const pendente = (v?: string | null) => !v || /_{3,}/.test(v);
 
+/** CREF só aparece quando for o número real (não o placeholder 000000). */
+export const crefOk = !pendente(site.cref) && !/^0+-/.test(site.cref);
+
 export { site };

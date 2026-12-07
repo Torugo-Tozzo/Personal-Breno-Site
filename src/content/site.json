@@ -1,24 +1,35 @@
 {
-  "nome": "Breno Amorim Batista",
+  "nome": "Breno Amorim",
   "nomeCurto": "Breno",
   "titulo": "Personal Trainer",
   "cidade": "___",
-  "cref": "000000-G/UF",
+  "cref": "000000-G/SP",
   "crefVerificacao": "",
-  "whatsapp": "5500000000000",
+  "whatsapp": "5516996282040",
   "mensagemWhatsapp": "Oi Breno! Vim pelo site. Meu objetivo é ___ e prefiro treinar ___ (na academia / em casa).",
-  "instagram": "https://instagram.com/___",
+  "instagram": "https://instagram.com/obrenoab",
   "youtube": "https://youtube.com/@___",
   "youtubeChannelId": "UC___",
-  "creditoDev": { "nome": "Victor Tozzo", "url": "https://github.com/Torugo-Tozzo" },
+  "creditoDev": {
+    "nome": "Victor Tozzo",
+    "url": "https://github.com/Torugo-Tozzo"
+  },
   "hero": {
-    "frase": "Treino individual, do teu jeito, onde for melhor pra ti.",
-    "sub": "Personal trainer em ___ · Academia ou na tua casa",
+    "frase": "Treino individual baseado em evidência científica, onde for melhor pra você.",
+    "sub": "Mestre em Ciências pela USP · Academia ou na sua casa",
     "foto": "breno/hero.jpg",
     "fotoAlt": "Breno, personal trainer"
   },
   "sobreFoto": "breno/treino.jpg",
   "sobreFotoAlt": "Breno orientando um aluno durante o treino",
-  "especialidades": ["Hipertrofia", "Emagrecimento", "Funcional", "Terceira idade"],
-  "cores": { "primaria": "#0F6B5C", "secundaria": "#C8A86B" }
+  "especialidades": [
+    "Hipertrofia",
+    "Emagrecimento",
+    "Funcional",
+    "Terceira idade"
+  ],
+  "cores": {
+    "primaria": "#0F6B5C",
+    "secundaria": "#C8A86B"
+  }
 }

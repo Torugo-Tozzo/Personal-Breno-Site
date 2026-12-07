@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://breno-personal.pages.dev/sitemap-index.xml
+Sitemap: https://breno-personal-site.pages.dev/sitemap-index.xml
