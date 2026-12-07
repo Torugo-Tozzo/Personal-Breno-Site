@@ -1,0 +1,8 @@
+---
+import Icone from './Icone.astro';
+import { waLink } from '../lib/site';
+---
+<a href={waLink()} target="_blank" rel="noopener" data-wa="flutuante" aria-label="Conversar no WhatsApp"
+  class="fixed right-[calc(1rem+env(safe-area-inset-right))] bottom-[calc(1rem+env(safe-area-inset-bottom))] z-50 flex size-14 items-center justify-center rounded-full bg-[#25D366] text-white shadow-lg shadow-black/20 transition hover:scale-105 md:right-8 md:bottom-8 md:size-16">
+  <Icone nome="whatsapp" class="size-7 md:size-8" />
+</a>

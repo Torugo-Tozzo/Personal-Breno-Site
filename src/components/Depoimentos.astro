@@ -1,0 +1,43 @@
+---
+import { Image } from 'astro:assets';
+import depoimentos from '../content/depoimentos.json';
+import { imagem, temImagem } from '../lib/images';
+
+type Dep = { nome: string; texto: string; foto?: string; antesDepois?: { antes: string; depois: string } | null; autorizado: boolean };
+// Regra: só entra quem autorizou por escrito. Sem nenhum autorizado, a seção some.
+const lista = (depoimentos as Dep[]).filter((d) => d.autorizado === true);
+const primeiroNome = (n: string) => n.trim().split(/\s+/)[0];
+---
+{lista.length > 0 && (
+  <section id="depoimentos" class="secao">
+    <div class="container-site">
+      <div class="max-w-2xl" data-revelar>
+        <p class="rotulo">Depoimentos</p>
+        <h2 class="titulo-secao">Quem treina comigo.</h2>
+      </div>
+      <div class="-mx-5 mt-12 flex snap-x snap-mandatory gap-5 overflow-x-auto px-5 pb-4 md:mx-0 md:grid md:grid-cols-3 md:overflow-visible md:px-0">
+        {lista.map((d) => (
+          <figure class="w-[85%] shrink-0 snap-center rounded-3xl border border-linha bg-white p-7 md:w-auto" data-revelar>
+            {d.antesDepois && temImagem(d.antesDepois.antes) && temImagem(d.antesDepois.depois) && (
+              <div class="mb-6 grid grid-cols-2 gap-2">
+                {(['antes', 'depois'] as const).map((k) => (
+                  <div class="relative">
+                    <Image src={imagem(d.antesDepois![k])} alt={`${primeiroNome(d.nome)}, ${k}`} width={400} class="aspect-[3/4] w-full rounded-xl object-cover" />
+                    <span class="absolute bottom-2 left-2 rounded-full bg-white/90 px-2.5 py-0.5 text-xs font-semibold capitalize text-tinta">{k}</span>
+                  </div>
+                ))}
+              </div>
+            )}
+            <blockquote class="text-[17px] leading-relaxed text-tinta">“{d.texto}”</blockquote>
+            <figcaption class="mt-6 flex items-center gap-3">
+              {d.foto && temImagem(d.foto) && (
+                <Image src={imagem(d.foto)} alt="" width={96} height={96} class="size-11 rounded-full object-cover" />
+              )}
+              <span class="font-semibold text-tinta">{primeiroNome(d.nome)}</span>
+            </figcaption>
+          </figure>
+        ))}
+      </div>
+    </div>
+  </section>
+)}

@@ -1,0 +1,47 @@
+---
+import youtube from '../content/youtube.json';
+import Icone from './Icone.astro';
+import { site, pendente } from '../lib/site';
+// Só IDs válidos (11 caracteres). Com placeholders, a seção não aparece.
+const ids = youtube.destaques.filter((id) => /^[\w-]{11}$/.test(id));
+---
+{ids.length > 0 && (
+  <section id="youtube" class="secao">
+    <div class="container-site">
+      <div class="flex flex-wrap items-end justify-between gap-4" data-revelar>
+        <div>
+          <p class="rotulo">YouTube</p>
+          <h2 class="titulo-secao">Conteúdo no YouTube.</h2>
+        </div>
+        {!pendente(site.youtube) && (
+          <a href={site.youtube} target="_blank" rel="noopener" class="btn-secundario"><Icone nome="youtube" class="size-5 text-[#FF0000]" /> Ver o canal</a>
+        )}
+      </div>
+      <div class="mt-12 grid gap-5 md:grid-cols-3">
+        {ids.map((id) => (
+          <div class="relative aspect-video overflow-hidden rounded-2xl bg-tinta" data-revelar>
+            <button type="button" class="group absolute inset-0 size-full cursor-pointer" data-yt={id} aria-label="Assistir vídeo">
+              <img src={`https://i.ytimg.com/vi/${id}/hqdefault.jpg`} alt="" loading="lazy" decoding="async" width="480" height="360" class="size-full object-cover transition group-hover:scale-[1.02]" />
+              <Icone nome="play" class="absolute left-1/2 top-1/2 h-12 w-16 -translate-x-1/2 -translate-y-1/2 transition group-hover:scale-110" />
+            </button>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+)}
+
+<script>
+  // Embed leve: só carrega o player do YouTube quando a pessoa clica.
+  document.querySelectorAll<HTMLButtonElement>('[data-yt]').forEach((b) =>
+    b.addEventListener('click', () => {
+      const f = document.createElement('iframe');
+      f.src = `https://www.youtube-nocookie.com/embed/${b.dataset.yt}?autoplay=1&rel=0`;
+      f.title = 'Vídeo do YouTube';
+      f.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture';
+      f.allowFullscreen = true;
+      f.className = 'absolute inset-0 size-full';
+      b.replaceWith(f);
+    }),
+  );
+</script>

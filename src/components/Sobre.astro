@@ -1,0 +1,32 @@
+---
+import { Picture } from 'astro:assets';
+import { site } from '../lib/site';
+import { imagem } from '../lib/images';
+import { Content as TextoSobre } from '../content/sobre.md';
+---
+<section id="sobre" class="secao">
+  <div class="container-site grid items-center gap-12 md:grid-cols-[5fr_6fr] md:gap-20">
+    <div data-revelar>
+      <Picture
+        src={imagem(site.sobreFoto)}
+        alt={site.sobreFotoAlt}
+        formats={['avif', 'webp']}
+        widths={[480, 720, 960]}
+        sizes="(min-width: 768px) 45vw, 100vw"
+        class="aspect-[4/5] w-full rounded-3xl object-cover"
+      />
+    </div>
+    <div data-revelar>
+      <p class="rotulo">Sobre mim</p>
+      <h2 class="titulo-secao">Prazer, eu sou o {site.nomeCurto}.</h2>
+      <div class="mt-6 space-y-4 text-[17px] leading-relaxed">
+        <TextoSobre />
+      </div>
+      <ul class="mt-8 flex flex-wrap gap-2" aria-label="Especialidades">
+        {site.especialidades.map((e) => (
+          <li class="rounded-full border border-linha bg-off px-4 py-2 text-sm font-medium text-tinta">{e}</li>
+        ))}
+      </ul>
+    </div>
+  </div>
+</section>

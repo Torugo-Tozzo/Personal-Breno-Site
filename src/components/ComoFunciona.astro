@@ -1,0 +1,28 @@
+---
+const passos = [
+  { titulo: 'Me chama no WhatsApp', texto: 'Conta teu objetivo e onde prefere treinar. Sem compromisso.' },
+  { titulo: 'Avaliação inicial', texto: 'Objetivo, histórico, rotina e limitações. Entendo de onde tu parte.' },
+  { titulo: 'Treino montado pra ti', texto: 'Um plano individual, na academia ou na tua casa.' },
+  { titulo: 'Acompanhamento e ajustes', texto: 'Treino junto, acompanho a evolução e ajusto o que precisar.' },
+];
+---
+<section id="como-funciona" class="secao">
+  <div class="container-site">
+    <div class="max-w-2xl" data-revelar>
+      <p class="rotulo">Como funciona</p>
+      <h2 class="titulo-secao">Simples, do primeiro contato ao resultado.</h2>
+    </div>
+    <ol class="mt-14 grid gap-10 md:grid-cols-4 md:gap-8">
+      {passos.map((p, i) => (
+        <li class="relative pl-14 md:pl-0 md:pt-16" data-revelar>
+          <span class="absolute left-0 top-0 flex size-10 items-center justify-center rounded-full bg-primaria font-titulo text-sm font-bold text-sobre-primaria">{i + 1}</span>
+          {i < passos.length - 1 && (
+            <span class="absolute left-5 top-12 bottom-[-2rem] w-px bg-linha md:left-14 md:right-0 md:top-5 md:bottom-auto md:h-px md:w-auto" aria-hidden="true" />
+          )}
+          <h3 class="text-lg font-bold">{p.titulo}</h3>
+          <p class="mt-2 leading-relaxed">{p.texto}</p>
+        </li>
+      ))}
+    </ol>
+  </div>
+</section>

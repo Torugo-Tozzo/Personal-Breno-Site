@@ -1,0 +1,112 @@
+---
+import Icone from './Icone.astro';
+import { DIAS, faixas, status, horaFalada, atualizadoEm, mensagem } from '../lib/horarios';
+import { waLink } from '../lib/site';
+const diasComHorario = DIAS.filter((d) => faixas.some((h) => status(d.id, h)));
+---
+<section id="horarios" class="secao">
+  <div class="container-site">
+    <div class="flex flex-wrap items-end justify-between gap-4" data-revelar>
+      <div class="max-w-2xl">
+        <p class="rotulo">Horários livres</p>
+        <h2 class="titulo-secao">Escolhe um horário e me chama.</h2>
+      </div>
+      <p class="text-sm text-suave">Atualizado em {atualizadoEm}</p>
+    </div>
+
+    <div class="mt-6 flex flex-wrap gap-5 text-sm">
+      <span class="inline-flex items-center gap-2"><span class="size-3.5 rounded bg-primaria"></span> Livre (toca pra chamar)</span>
+      <span class="inline-flex items-center gap-2"><span class="size-3.5 rounded bg-[#eeede9]"></span> Ocupado</span>
+    </div>
+
+    <!-- Celular: abas por dia -->
+    <div class="mt-8 md:hidden" data-abas>
+      <div class="-mx-5 flex gap-2 overflow-x-auto px-5 pb-1" role="tablist" aria-label="Dias da semana">
+        {diasComHorario.map((d, i) => (
+          <button type="button" role="tab" id={`aba-${d.id}`} aria-controls={`painel-${d.id}`} aria-selected={i === 0 ? 'true' : 'false'} tabindex={i === 0 ? 0 : -1}
+            class="min-h-11 shrink-0 rounded-full border border-linha px-5 text-sm font-semibold text-tinta aria-selected:border-tinta aria-selected:bg-tinta aria-selected:text-white">
+            {d.curto}
+          </button>
+        ))}
+      </div>
+      {diasComHorario.map((d, i) => (
+        <ul role="tabpanel" id={`painel-${d.id}`} aria-labelledby={`aba-${d.id}`} class="mt-5 grid grid-cols-3 gap-2" hidden={i !== 0}>
+          {faixas.filter((h) => status(d.id, h)).map((h) =>
+            status(d.id, h) === 'livre' ? (
+              <li><a href={waLink(mensagem(d.nome, h))} target="_blank" rel="noopener" data-wa="horario"
+                class="flex min-h-12 items-center justify-center rounded-xl bg-primaria font-semibold text-sobre-primaria"
+                aria-label={`${d.nome} às ${horaFalada(h)}: livre. Chamar no WhatsApp`}>{h}</a></li>
+            ) : (
+              <li class="flex min-h-12 items-center justify-center rounded-xl bg-[#eeede9] text-suave line-through decoration-1"
+                aria-label={`${d.nome} às ${horaFalada(h)}: ocupado`}>{h}</li>
+            )
+          )}
+        </ul>
+      ))}
+    </div>
+
+    <!-- Desktop: grade semanal -->
+    <div class="mt-10 hidden overflow-hidden rounded-3xl border border-linha md:block" data-revelar>
+      <table class="w-full table-fixed text-center text-sm">
+        <caption class="sr-only">Grade semanal de horários livres e ocupados</caption>
+        <thead class="bg-off">
+          <tr>
+            <th scope="col" class="w-24 py-4 font-semibold text-suave">Horário</th>
+            {DIAS.map((d) => <th scope="col" class="py-4 font-semibold text-tinta">{d.curto}</th>)}
+          </tr>
+        </thead>
+        <tbody>
+          {faixas.map((h) => (
+            <tr class="border-t border-linha">
+              <th scope="row" class="py-2 font-medium text-suave">{h}</th>
+              {DIAS.map((d) => {
+                const s = status(d.id, h);
+                return (
+                  <td class="p-1.5">
+                    {s === 'livre' ? (
+                      <a href={waLink(mensagem(d.nome, h))} target="_blank" rel="noopener" data-wa="horario"
+                        class="flex h-10 items-center justify-center rounded-lg bg-primaria font-semibold text-sobre-primaria transition hover:brightness-110"
+                        aria-label={`${d.nome} às ${horaFalada(h)}: livre. Chamar no WhatsApp`}>Livre</a>
+                    ) : s === 'ocupado' ? (
+                      <span class="flex h-10 items-center justify-center rounded-lg bg-[#eeede9] text-suave">Ocupado</span>
+                    ) : (
+                      <span class="flex h-10 items-center justify-center text-linha" aria-label="sem atendimento">—</span>
+                    )}
+                  </td>
+                );
+              })}
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+
+    <p class="mt-8 text-[15px]">
+      Não achou um horário bom?
+      <a href={waLink()} target="_blank" rel="noopener" class="inline-flex items-center gap-1 font-semibold text-primaria underline underline-offset-4" data-wa="horarios-outro">
+        Me chama que a gente vê <Icone nome="seta" class="size-4" />
+      </a>
+    </p>
+  </div>
+</section>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-abas]').forEach((raiz) => {
+    const abas = [...raiz.querySelectorAll<HTMLButtonElement>('[role=tab]')];
+    const ativar = (aba: HTMLButtonElement) => {
+      abas.forEach((a) => {
+        const sel = a === aba;
+        a.setAttribute('aria-selected', String(sel));
+        a.tabIndex = sel ? 0 : -1;
+        document.getElementById(a.getAttribute('aria-controls')!)!.hidden = !sel;
+      });
+    };
+    abas.forEach((a, i) => {
+      a.addEventListener('click', () => ativar(a));
+      a.addEventListener('keydown', (e) => {
+        const prox = e.key === 'ArrowRight' ? abas[(i + 1) % abas.length] : e.key === 'ArrowLeft' ? abas[(i - 1 + abas.length) % abas.length] : null;
+        if (prox) { e.preventDefault(); prox.focus(); ativar(prox); }
+      });
+    });
+  });
+</script>

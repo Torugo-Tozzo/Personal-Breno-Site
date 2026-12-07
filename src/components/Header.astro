@@ -1,0 +1,56 @@
+---
+import Logo from './Logo.astro';
+import Icone from './Icone.astro';
+import { waLink } from '../lib/site';
+const links = [
+  ['#sobre', 'Sobre'],
+  ['#como-funciona', 'Como funciona'],
+  ['#onde-atendo', 'Onde atendo'],
+  ['#horarios', 'Horários'],
+  ['#contato', 'Contato'],
+];
+---
+<header class="fixed inset-x-0 top-0 z-40 border-b border-transparent bg-white/85 backdrop-blur-md transition-colors" id="topo">
+  <a href="#conteudo" class="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:rounded focus:bg-white focus:px-3 focus:py-2">Pular para o conteúdo</a>
+  <div class="container-site flex h-16 items-center justify-between px-5 sm:px-8">
+    <a href="#" aria-label="Início"><Logo /></a>
+
+    <nav aria-label="Principal" class="hidden md:block">
+      <ul class="flex items-center gap-8 text-sm font-medium text-corpo">
+        {links.map(([href, rotulo]) => (
+          <li><a href={href} class="transition hover:text-tinta">{rotulo}</a></li>
+        ))}
+      </ul>
+    </nav>
+
+    <div class="flex items-center gap-2">
+      <a href={waLink()} target="_blank" rel="noopener" class="btn-primario hidden min-h-10 px-4 py-2 text-sm md:inline-flex" data-wa="menu">
+        <Icone nome="whatsapp" class="size-4" /> WhatsApp
+      </a>
+
+      <details class="group relative md:hidden">
+        <summary class="flex size-11 cursor-pointer list-none items-center justify-center rounded-full [&::-webkit-details-marker]:hidden" aria-label="Abrir menu">
+          <svg class="size-6 group-open:hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+          <svg class="hidden size-6 group-open:block" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+        </summary>
+        <nav aria-label="Menu" class="absolute right-0 top-13 w-56 rounded-2xl border border-linha bg-white p-2 shadow-xl">
+          <ul>
+            {links.map(([href, rotulo]) => (
+              <li><a href={href} class="block rounded-xl px-4 py-3 text-[15px] font-medium text-tinta hover:bg-off">{rotulo}</a></li>
+            ))}
+          </ul>
+        </nav>
+      </details>
+    </div>
+  </div>
+</header>
+
+<script>
+  const topo = document.getElementById('topo')!;
+  const menu = topo.querySelector('details');
+  const marcar = () => topo.classList.toggle('border-linha', scrollY > 8);
+  addEventListener('scroll', marcar, { passive: true });
+  marcar();
+  // fecha o menu do celular ao escolher um link
+  menu?.querySelectorAll('a').forEach((a) => a.addEventListener('click', () => menu.removeAttribute('open')));
+</script>

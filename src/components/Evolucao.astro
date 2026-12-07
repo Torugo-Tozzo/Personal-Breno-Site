@@ -1,0 +1,28 @@
+---
+import { Image } from 'astro:assets';
+import evolucao from '../content/evolucao.json';
+import { imagem, temImagem } from '../lib/images';
+---
+{evolucao.length > 0 && (
+  <section id="evolucao" class="secao">
+    <div class="container-site">
+      <div class="max-w-2xl" data-revelar>
+        <p class="rotulo">Minha jornada</p>
+        <h2 class="titulo-secao">Eu também comecei do zero.</h2>
+      </div>
+      <ol class="relative mt-14 max-w-3xl space-y-12 border-l border-linha pl-8 md:ml-4">
+        {evolucao.map((e) => (
+          <li class="relative" data-revelar>
+            <span class="absolute -left-[39px] top-1 size-3.5 rounded-full border-[3px] border-white bg-primaria ring-1 ring-primaria" aria-hidden="true" />
+            <p class="font-titulo text-sm font-bold text-primaria">{e.ano}</p>
+            <h3 class="mt-1 text-xl font-bold">{e.titulo}</h3>
+            <p class="mt-2 leading-relaxed">{e.texto}</p>
+            {temImagem(e.foto) && (
+              <Image src={imagem(e.foto)} alt={`${e.titulo} (${e.ano})`} width={720} class="mt-5 aspect-[4/3] w-full max-w-md rounded-2xl object-cover" />
+            )}
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+)}

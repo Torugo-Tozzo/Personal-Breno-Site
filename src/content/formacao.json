@@ -1,0 +1,12 @@
+{
+  "graduacao": [
+    { "curso": "Bacharelado em Educação Física", "instituicao": "___", "ano": "____" }
+  ],
+  "especializacoes": [
+    { "curso": "Pós-graduação em ___", "instituicao": "___", "ano": "____" }
+  ],
+  "cursos": [
+    { "curso": "Curso de ___", "instituicao": "___", "ano": "____" },
+    { "curso": "Certificação em ___", "instituicao": "___", "ano": "____" }
+  ]
+}

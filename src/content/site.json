@@ -1,0 +1,24 @@
+{
+  "nome": "Breno Amorim Batista",
+  "nomeCurto": "Breno",
+  "titulo": "Personal Trainer",
+  "cidade": "___",
+  "cref": "000000-G/UF",
+  "crefVerificacao": "",
+  "whatsapp": "5500000000000",
+  "mensagemWhatsapp": "Oi Breno! Vim pelo site. Meu objetivo é ___ e prefiro treinar ___ (na academia / em casa).",
+  "instagram": "https://instagram.com/___",
+  "youtube": "https://youtube.com/@___",
+  "youtubeChannelId": "UC___",
+  "creditoDev": { "nome": "Victor Tozzo", "url": "https://github.com/Torugo-Tozzo" },
+  "hero": {
+    "frase": "Treino individual, do teu jeito, onde for melhor pra ti.",
+    "sub": "Personal trainer em ___ · Academia ou na tua casa",
+    "foto": "breno/hero.jpg",
+    "fotoAlt": "Breno, personal trainer"
+  },
+  "sobreFoto": "breno/treino.jpg",
+  "sobreFotoAlt": "Breno orientando um aluno durante o treino",
+  "especialidades": ["Hipertrofia", "Emagrecimento", "Funcional", "Terceira idade"],
+  "cores": { "primaria": "#0F6B5C", "secundaria": "#C8A86B" }
+}

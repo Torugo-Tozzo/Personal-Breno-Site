@@ -1,0 +1,15 @@
+---
+import { Image } from 'astro:assets';
+import { site } from '../lib/site';
+import { imagem, temImagem } from '../lib/images';
+// Quando o Breno mandar a logo, coloque em src/assets/breno/logo.png e preencha "logo" no site.json.
+const logo = (site as { logo?: string }).logo;
+const { class: cls = '' } = Astro.props;
+---
+{logo && temImagem(logo) ? (
+  <Image src={imagem(logo)} alt={site.nome} height={36} class:list={['h-9 w-auto', cls]} loading="eager" />
+) : (
+  <span class:list={['font-titulo text-lg font-extrabold tracking-tight text-tinta', cls]}>
+    {site.nomeCurto}<span class="text-primaria">.</span>
+  </span>
+)}

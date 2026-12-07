@@ -1,0 +1,12 @@
+{
+  "_aviso": "COORDENADAS DE EXEMPLO (Av. Paulista, SP). Trocar pelos locais reais do Breno.",
+  "academias": [
+    { "nome": "Academia X (exemplo)", "endereco": "Rua ___, Bairro", "lat": -23.5614, "lng": -46.6559 },
+    { "nome": "Academia Y (exemplo)", "endereco": "Rua ___, Bairro", "lat": -23.5705, "lng": -46.6450 }
+  ],
+  "regioes": [
+    { "nome": "Bairro A e arredores (exemplo)", "lat": -23.5650, "lng": -46.6600, "raioMetros": 1500 },
+    { "nome": "Bairro B (exemplo)", "lat": -23.5800, "lng": -46.6400, "raioMetros": 1200 }
+  ],
+  "centroMapa": { "lat": -23.5680, "lng": -46.6520, "zoom": 13 }
+}

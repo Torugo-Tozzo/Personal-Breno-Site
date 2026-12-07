@@ -1,0 +1,84 @@
+---
+import '@fontsource-variable/manrope';
+import '@fontsource-variable/inter';
+import '../styles/global.css';
+import manropeWoff2 from '@fontsource-variable/manrope/files/manrope-latin-wght-normal.woff2?url';
+import { site, textoSobre, pendente } from '../lib/site';
+import locais from '../content/locais.json';
+
+const cidade = pendente(site.cidade) ? '' : site.cidade;
+const titulo = `${site.nome} | ${site.titulo}${cidade ? ` em ${cidade}` : ''}`;
+const descricao = `${site.hero.frase} ${site.titulo}${cidade ? ` em ${cidade}` : ''}, CREF ${site.cref}. Treino na academia ou em casa. Chama no WhatsApp.`;
+const url = new URL(Astro.url.pathname, Astro.site);
+const og = new URL('/og.jpg', Astro.site);
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'HealthAndBeautyBusiness',
+  name: `${site.nome} · ${site.titulo}`,
+  description: descricao,
+  url: url.href,
+  image: og.href,
+  telephone: `+${site.whatsapp}`,
+  sameAs: [site.instagram, site.youtube].filter((l) => !pendente(l)),
+  ...(cidade && { address: { '@type': 'PostalAddress', addressLocality: cidade, addressCountry: 'BR' } }),
+  areaServed: [
+    ...locais.regioes.map((r) => ({
+      '@type': 'GeoCircle',
+      name: r.nome,
+      geoMidpoint: { '@type': 'GeoCoordinates', latitude: r.lat, longitude: r.lng },
+      geoRadius: r.raioMetros,
+    })),
+  ],
+  founder: { '@type': 'Person', name: site.nome, jobTitle: site.titulo },
+};
+
+const estiloCores = `--cor-primaria:${site.cores.primaria};--cor-sobre-primaria:${textoSobre(site.cores.primaria)};--cor-secundaria:${site.cores.secundaria}`;
+---
+<!doctype html>
+<html lang="pt-BR" style={estiloCores}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>{titulo}</title>
+    <meta name="description" content={descricao} />
+    <link rel="canonical" href={url.href} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+    <meta name="theme-color" content="#ffffff" />
+    <link rel="preload" href={manropeWoff2} as="font" type="font/woff2" crossorigin />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="pt_BR" />
+    <meta property="og:title" content={titulo} />
+    <meta property="og:description" content={descricao} />
+    <meta property="og:url" content={url.href} />
+    <meta property="og:image" content={og.href} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+  </head>
+  <body>
+    <slot />
+    <script>
+      // Animações de entrada sutis; respeita prefers-reduced-motion e não esconde nada sem JS.
+      const els = document.querySelectorAll<HTMLElement>('[data-revelar]');
+      if (els.length && 'IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        document.documentElement.classList.add('revelar-pronto');
+        const io = new IntersectionObserver(
+          (entradas) => entradas.forEach((e) => {
+            if (e.isIntersecting) { e.target.classList.add('visivel'); io.unobserve(e.target); }
+          }),
+          { rootMargin: '0px 0px -10% 0px' },
+        );
+        els.forEach((el) => {
+          // o que já está na tela ao carregar aparece direto
+          if (el.getBoundingClientRect().top < innerHeight) el.classList.add('visivel');
+          io.observe(el);
+        });
+      }
+    </script>
+  </body>
+</html>

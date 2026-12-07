@@ -1,0 +1,11 @@
+{
+  "atualizadoEm": "2026-12-07",
+  "dias": {
+    "seg": { "06:00": "livre", "07:00": "ocupado", "08:00": "ocupado", "17:00": "ocupado", "18:00": "livre", "19:00": "ocupado", "20:00": "livre" },
+    "ter": { "06:00": "ocupado", "07:00": "livre", "08:00": "ocupado", "17:00": "livre", "18:00": "ocupado", "19:00": "ocupado", "20:00": "ocupado" },
+    "qua": { "06:00": "livre", "07:00": "ocupado", "08:00": "ocupado", "17:00": "ocupado", "18:00": "livre", "19:00": "ocupado", "20:00": "livre" },
+    "qui": { "06:00": "ocupado", "07:00": "livre", "08:00": "ocupado", "17:00": "livre", "18:00": "ocupado", "19:00": "ocupado", "20:00": "ocupado" },
+    "sex": { "06:00": "livre", "07:00": "ocupado", "08:00": "livre", "17:00": "ocupado", "18:00": "ocupado", "19:00": "livre" },
+    "sab": { "08:00": "livre", "09:00": "ocupado", "10:00": "livre" }
+  }
+}

@@ -1,0 +1,100 @@
+---
+import locais from '../content/locais.json';
+import Icone from './Icone.astro';
+const dadosMapa = JSON.stringify({ academias: locais.academias, regioes: locais.regioes, centro: locais.centroMapa });
+const gmaps = (a: { nome: string; endereco: string }) =>
+  `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${a.nome}, ${a.endereco}`)}`;
+---
+<section id="onde-atendo" class="secao">
+  <div class="container-site">
+    <div class="max-w-2xl" data-revelar>
+      <p class="rotulo">Onde atendo</p>
+      <h2 class="titulo-secao">Na academia ou na tua casa.</h2>
+    </div>
+
+    <div class="mt-12 grid gap-5 md:grid-cols-2">
+      <div class="rounded-3xl border border-linha bg-white p-7" data-revelar>
+        <span class="flex size-11 items-center justify-center rounded-full bg-primaria/10 text-primaria"><Icone nome="pin" class="size-6" /></span>
+        <h3 class="mt-5 text-xl font-bold">Na academia</h3>
+        <p class="mt-2 leading-relaxed">Treino contigo nas academias parceiras, com toda a estrutura de equipamentos.</p>
+      </div>
+      <div class="rounded-3xl border border-linha bg-white p-7" data-revelar>
+        <span class="flex size-11 items-center justify-center rounded-full bg-primaria/10 text-primaria"><Icone nome="casa" class="size-6" /></span>
+        <h3 class="mt-5 text-xl font-bold">Na tua casa</h3>
+        <p class="mt-2 leading-relaxed">Vou até ti nas regiões marcadas no mapa. Levo o material e adapto o treino ao espaço.</p>
+      </div>
+    </div>
+
+    <div class="relative mt-6 overflow-hidden rounded-3xl border border-linha bg-[#eceae4]" data-revelar>
+      <div id="mapa" class="h-[380px] w-full md:h-[480px]" data-mapa={dadosMapa} role="region" aria-label="Mapa com academias e regiões atendidas. A lista em texto está logo abaixo."></div>
+    </div>
+
+    <div class="mt-10 grid gap-8 md:grid-cols-2">
+      <div>
+        <h3 class="text-sm font-semibold tracking-wide text-tinta uppercase">Academias</h3>
+        <ul class="mt-3 space-y-3">
+          {locais.academias.map((a) => (
+            <li>
+              <span class="font-medium text-tinta">{a.nome}</span> <span class="text-suave">· {a.endereco}</span>
+              <a href={gmaps(a)} target="_blank" rel="noopener" class="ml-1 text-sm font-medium text-primaria underline underline-offset-4">Google Maps</a>
+            </li>
+          ))}
+        </ul>
+      </div>
+      <div>
+        <h3 class="text-sm font-semibold tracking-wide text-tinta uppercase">Atendimento em casa</h3>
+        <ul class="mt-3 space-y-3">
+          {locais.regioes.map((r) => <li class="text-tinta">{r.nome}</li>)}
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  type Ponto = { nome: string; lat: number; lng: number };
+  type Dados = {
+    academias: (Ponto & { endereco: string })[];
+    regioes: (Ponto & { raioMetros: number })[];
+    centro: { lat: number; lng: number; zoom: number };
+  };
+
+  // Troque aqui se quiser tiles mais claros (confira os termos de uso do provedor antes).
+  const TILES = 'https://tile.openstreetmap.org/{z}/{x}/{y}.png';
+  const ATRIBUICAO = '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors';
+
+  const el = document.getElementById('mapa');
+  const esc = (s: string) => s.replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
+
+  async function iniciar(el: HTMLElement) {
+    const [{ default: L }] = await Promise.all([import('leaflet'), import('leaflet/dist/leaflet.css')]);
+    const d: Dados = JSON.parse(el.dataset.mapa!);
+    const cor = getComputedStyle(document.documentElement).getPropertyValue('--cor-primaria').trim() || '#0F6B5C';
+
+    const mapa = L.map(el, { scrollWheelZoom: false, center: [d.centro.lat, d.centro.lng], zoom: d.centro.zoom });
+    L.tileLayer(TILES, { maxZoom: 19, attribution: ATRIBUICAO }).addTo(mapa);
+
+    const limites = L.latLngBounds([]);
+    for (const r of d.regioes) {
+      const c = L.circle([r.lat, r.lng], { radius: r.raioMetros, color: cor, weight: 1.5, fillColor: cor, fillOpacity: 0.12 })
+        .bindTooltip(esc(r.nome))
+        .addTo(mapa);
+      limites.extend(c.getBounds());
+    }
+    for (const a of d.academias) {
+      const gm = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${a.nome}, ${a.endereco}`)}`;
+      L.circleMarker([a.lat, a.lng], { radius: 9, color: '#fff', weight: 3, fillColor: cor, fillOpacity: 1 })
+        .bindPopup(`<strong>${esc(a.nome)}</strong><br>${esc(a.endereco)}<br><a href="${gm}" target="_blank" rel="noopener">Abrir no Google Maps</a>`)
+        .addTo(mapa);
+      limites.extend([a.lat, a.lng]);
+    }
+    if (limites.isValid()) mapa.fitBounds(limites, { padding: [24, 24] });
+  }
+
+  if (el) {
+    const io = new IntersectionObserver((e) => {
+      if (e[0].isIntersecting) { io.disconnect(); iniciar(el); }
+    }, { rootMargin: '300px' });
+    io.observe(el);
+  }
+</script>

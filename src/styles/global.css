@@ -1,0 +1,68 @@
+@import 'tailwindcss';
+
+/* cores.primaria e textoPrimaria são injetadas no <html> pelo Layout (site.json) */
+@theme inline {
+  --color-primaria: var(--cor-primaria);
+  --color-sobre-primaria: var(--cor-sobre-primaria);
+  --color-secundaria: var(--cor-secundaria);
+}
+
+@theme {
+  --font-titulo: 'Manrope Variable', ui-sans-serif, system-ui, sans-serif;
+  --font-sans: 'Inter Variable', ui-sans-serif, system-ui, sans-serif;
+  --color-tinta: #111111;
+  --color-corpo: #3d3d3a;
+  --color-suave: #6b6a66;
+  --color-off: #fafaf8;
+  --color-linha: #e8e6e1;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 5rem;
+    -webkit-tap-highlight-color: transparent;
+  }
+  body {
+    @apply bg-white font-sans text-corpo antialiased;
+  }
+  h1, h2, h3 {
+    @apply font-titulo text-tinta tracking-tight;
+  }
+  :focus-visible {
+    outline: 3px solid var(--cor-primaria);
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+  }
+}
+
+@utility btn {
+  @apply inline-flex min-h-12 items-center justify-center gap-2 rounded-full px-6 py-3 text-[15px] font-semibold transition;
+}
+
+@layer components {
+  .secao { @apply px-5 py-20 sm:px-8 md:py-28; }
+  .container-site { @apply mx-auto w-full max-w-6xl; }
+  .rotulo { @apply mb-3 text-xs font-semibold tracking-[0.18em] text-primaria uppercase; }
+  .titulo-secao { @apply text-3xl font-bold sm:text-4xl md:text-5xl; }
+  .btn-primario { @apply btn bg-primaria text-sobre-primaria shadow-sm hover:brightness-110; }
+  .btn-secundario { @apply btn border border-linha bg-white text-tinta hover:border-tinta; }
+}
+
+/* Animação de entrada: a classe só é aplicada via JS, então sem JS tudo fica visível */
+.revelar-pronto [data-revelar] {
+  opacity: 0;
+  transform: translateY(16px);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+}
+.revelar-pronto [data-revelar].visivel {
+  opacity: 1;
+  transform: none;
+}
+
+/* Fundo alterna branco / off-white entre as seções, mesmo quando uma seção condicional some */
+main > section:nth-of-type(odd) { background: var(--color-off); }
+main > section:nth-of-type(even) { background: #fff; }
