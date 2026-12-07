@@ -1,4 +1,14 @@
 {
+  "foto": {
+    "arquivo": "formacao/usp-ribeirao-preto.jpg",
+    "alt": "Entrada do campus da USP em Ribeirão Preto, com o letreiro da USP",
+    "legenda": "Campus da USP em Ribeirão Preto",
+    "credito": "Anderson Bueno Pereira",
+    "creditoUrl": "https://commons.wikimedia.org/wiki/File:Entrada_principal_USP_Ribeir%C3%A3o_Preto.jpg",
+    "licenca": "CC BY-SA 3.0",
+    "licencaUrl": "https://creativecommons.org/licenses/by-sa/3.0/deed.pt-br",
+    "alterada": true
+  },
   "graduacao": [
     {
       "curso": "Bacharelado em Educação Física",
