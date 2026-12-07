@@ -10,6 +10,7 @@ const grupos = [
   { titulo: 'Pós-graduação', itens: formacao.especializacoes.filter(ok) },
   { titulo: 'Cursos e certificações', itens: formacao.cursos.filter(ok) },
 ].filter((g) => g.itens.length);
+const foto = formacao.foto && temImagem(formacao.foto.arquivo) ? formacao.foto : null;
 ---
 <section id="formacao" class="secao">
   <div class="container-site">
@@ -17,43 +18,51 @@ const grupos = [
       <p class="rotulo">Formação</p>
       <h2 class="titulo-secao">Base científica pra cuidar de você.</h2>
     </div>
-    {formacao.foto && temImagem(formacao.foto.arquivo) && (
-      <figure class="mt-12" data-revelar>
-        <Picture
-          src={imagem(formacao.foto.arquivo)}
-          alt={formacao.foto.alt}
-          formats={['avif', 'webp']}
-          widths={[640, 960, 1280, 1600]}
-          sizes="(min-width: 1152px) 1152px, 100vw"
-          class="aspect-[16/9] w-full rounded-3xl object-cover md:aspect-[21/9]"
-        />
-        <figcaption class="mt-3 text-xs text-suave">
-          {formacao.foto.legenda}. Foto:{' '}
-          <a href={formacao.foto.creditoUrl} target="_blank" rel="noopener" class="underline underline-offset-2 hover:text-tinta">{formacao.foto.credito}</a>,{' '}
-          <a href={formacao.foto.licencaUrl} target="_blank" rel="noopener" class="underline underline-offset-2 hover:text-tinta">{formacao.foto.licenca}</a>{formacao.foto.alterada && ', recortada'}.
-        </figcaption>
-      </figure>
-    )}
-    <div class:list={['mt-8 grid gap-5', grupos.length >= 3 ? 'md:grid-cols-3' : 'md:grid-cols-2']}>
-      {grupos.map((g) => (
-        <div class="rounded-3xl border border-linha bg-white p-7" data-revelar>
-          <h3 class="text-lg font-bold">{g.titulo}</h3>
-          <ul class="mt-5 space-y-5">
-            {g.itens.map((i) => (
-              <li>
-                <p class="font-medium text-tinta">{i.curso}</p>
-                <p class="mt-0.5 text-sm text-suave">{i.instituicao}{!pendente(i.ano) && ` · ${i.ano}`}</p>
-              </li>
-            ))}
-          </ul>
-        </div>
-      ))}
-    </div>
-    {crefOk && <p class="mt-8 text-sm text-suave" data-revelar>
-      Registro profissional: <strong class="font-semibold text-tinta">CREF {site.cref}</strong>
-      {site.crefVerificacao && (
-        <> · <a href={site.crefVerificacao} target="_blank" rel="noopener" class="underline underline-offset-4 hover:text-tinta">verificar registro</a></>
+
+    <div class:list={['mt-12 grid items-stretch gap-6', foto && 'md:grid-cols-[5fr_7fr] md:gap-8']}>
+      {foto && (
+        <figure class="flex flex-col" data-revelar>
+          <Picture
+            src={imagem(foto.arquivo)}
+            alt={foto.alt}
+            formats={['avif', 'webp']}
+            widths={[480, 720, 960]}
+            sizes="(min-width: 768px) 40vw, 100vw"
+            class="aspect-[4/3] w-full rounded-3xl object-cover md:aspect-square"
+          />
+          <figcaption class="mt-3 text-xs text-suave">
+            {foto.legenda}. Foto:{' '}
+            <a href={foto.creditoUrl} target="_blank" rel="noopener" class="underline underline-offset-2 hover:text-tinta">{foto.credito}</a>,{' '}
+            <a href={foto.licencaUrl} target="_blank" rel="noopener" class="underline underline-offset-2 hover:text-tinta">{foto.licenca}</a>{foto.alterada && ', recortada'}.
+          </figcaption>
+        </figure>
       )}
-    </p>}
+
+      <div class="flex flex-col justify-center rounded-3xl border border-linha bg-white p-7 sm:p-10" data-revelar>
+        <div class="divide-y divide-linha">
+          {grupos.map((g) => (
+            <div class="py-6 first:pt-0 last:pb-0">
+              <h3 class="text-xs font-semibold tracking-[0.14em] text-suave uppercase">{g.titulo}</h3>
+              <ul class="mt-4 space-y-4">
+                {g.itens.map((i) => (
+                  <li>
+                    <p class="text-lg font-bold text-tinta">{i.curso}</p>
+                    <p class="mt-0.5 text-[15px] text-suave">{i.instituicao}{!pendente(i.ano) && ` · ${i.ano}`}</p>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
+        </div>
+        {crefOk && (
+          <p class="mt-8 border-t border-linha pt-6 text-sm text-suave">
+            Registro profissional: <strong class="font-semibold text-tinta">CREF {site.cref}</strong>
+            {site.crefVerificacao && (
+              <> · <a href={site.crefVerificacao} target="_blank" rel="noopener" class="underline underline-offset-4 hover:text-tinta">verificar registro</a></>
+            )}
+          </p>
+        )}
+      </div>
+    </div>
   </div>
 </section>
