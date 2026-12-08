@@ -1,12 +1,11 @@
 {
-  "_aviso": "COORDENADAS DE EXEMPLO (Av. Paulista, SP). Trocar pelos locais reais do Breno.",
   "academias": [
-    { "nome": "Academia X (exemplo)", "endereco": "Rua ___, Bairro", "lat": -23.5614, "lng": -46.6559 },
-    { "nome": "Academia Y (exemplo)", "endereco": "Rua ___, Bairro", "lat": -23.5705, "lng": -46.6450 }
+    { "nome": "Pacer Fiusa", "endereco": "Av. Wladimir Meirelles Ferreira, 1900 (2º andar), Fiusa Center, Jardim Botânico, Ribeirão Preto", "lat": -21.20980, "lng": -47.79886 },
+    { "nome": "Pacer Novo Shopping", "endereco": "Av. Pres. Kennedy, 1500, Ribeirânia, Ribeirão Preto", "lat": -21.20625, "lng": -47.76502 },
+    { "nome": "Pacer Ribeirânia", "endereco": "Rua Alfredo Benzoni, 3, Iguatemi, Ribeirão Preto", "lat": -21.19841, "lng": -47.78014 },
+    { "nome": "Pacer Nova Aliança Sul", "endereco": "Rua Manoel Lopes Velludo, 55, Jardim Nova Aliança Sul, Ribeirão Preto", "lat": -21.21973, "lng": -47.83057 }
   ],
-  "regioes": [
-    { "nome": "Bairro A e arredores (exemplo)", "lat": -23.5650, "lng": -46.6600, "raioMetros": 1500 },
-    { "nome": "Bairro B (exemplo)", "lat": -23.5800, "lng": -46.6400, "raioMetros": 1200 }
-  ],
-  "centroMapa": { "lat": -23.5680, "lng": -46.6520, "zoom": 13 }
+  "regioes": [],
+  "atendimentoCasa": "Também atendo na sua casa em Ribeirão Preto, dependendo da localização. Me chama no WhatsApp que a gente vê.",
+  "centroMapa": { "lat": -21.2080, "lng": -47.7950, "zoom": 13 }
 }

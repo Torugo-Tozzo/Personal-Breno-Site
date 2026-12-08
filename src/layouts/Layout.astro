@@ -4,7 +4,7 @@ import '@fontsource-variable/inter';
 import '../styles/global.css';
 import manropeWoff2 from '@fontsource-variable/manrope/files/manrope-latin-wght-normal.woff2?url';
 import { site, textoSobre, pendente, crefOk } from '../lib/site';
-import locais from '../content/locais.json';
+import { locais } from '../lib/locais';
 
 const cidade = pendente(site.cidade) ? '' : site.cidade;
 const titulo = `${site.nome} | ${site.titulo}${cidade ? ` em ${cidade}` : ''}`;

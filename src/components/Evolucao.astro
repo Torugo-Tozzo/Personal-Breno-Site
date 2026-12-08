@@ -1,24 +1,35 @@
 ---
 import { Image } from 'astro:assets';
 import evolucao from '../content/evolucao.json';
+import { site, pendente } from '../lib/site';
 import { imagem, temImagem } from '../lib/images';
 ---
-{evolucao.length > 0 && (
+{(evolucao.length > 0 || site.evolucaoFotos?.length > 0) && (
   <section id="evolucao" class="secao">
     <div class="container-site">
       <div class="max-w-2xl" data-revelar>
         <p class="rotulo">Minha jornada</p>
         <h2 class="titulo-secao">Eu também comecei do zero.</h2>
       </div>
+      {site.evolucaoFotos?.length > 0 && (
+        <ul class="mt-12 grid grid-cols-3 gap-3 sm:gap-5 md:max-w-4xl" aria-label="Fotos da minha evolução">
+          {site.evolucaoFotos.map((f) => (
+            <li data-revelar>
+              <Image src={imagem(f.foto)} alt={`Breno: ${f.legenda.toLowerCase()}`} widths={[300, 480, 720]} sizes="(min-width: 768px) 280px, 33vw" class="aspect-[3/4] w-full rounded-2xl object-cover object-top" />
+              <p class="mt-2 text-center font-titulo text-sm font-bold text-primaria">{f.legenda}</p>
+            </li>
+          ))}
+        </ul>
+      )}
       <ol class="relative mt-14 max-w-3xl space-y-12 border-l border-linha pl-8 md:ml-4">
         {evolucao.map((e) => (
           <li class="relative" data-revelar>
             <span class="absolute -left-[39px] top-1 size-3.5 rounded-full border-[3px] border-white bg-primaria ring-1 ring-primaria" aria-hidden="true" />
-            <p class="font-titulo text-sm font-bold text-primaria">{e.ano}</p>
+            {!pendente(e.ano) && <p class="font-titulo text-sm font-bold text-primaria">{e.ano}</p>}
             <h3 class="mt-1 text-xl font-bold">{e.titulo}</h3>
-            <p class="mt-2 leading-relaxed">{e.texto}</p>
+            {!pendente(e.texto) && <p class="mt-2 leading-relaxed">{e.texto}</p>}
             {temImagem(e.foto) && (
-              <Image src={imagem(e.foto)} alt={`${e.titulo} (${e.ano})`} width={720} class="mt-5 aspect-[4/3] w-full max-w-md rounded-2xl object-cover" />
+              <Image src={imagem(e.foto)} alt={e.titulo} width={720} class="mt-5 aspect-[4/5] w-full max-w-sm rounded-2xl object-cover object-[50%_25%]" />
             )}
           </li>
         ))}

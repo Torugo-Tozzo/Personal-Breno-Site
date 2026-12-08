@@ -10,6 +10,6 @@ const { class: cls = '' } = Astro.props;
   <Image src={imagem(logo)} alt={site.nome} height={36} class:list={['h-9 w-auto', cls]} loading="eager" />
 ) : (
   <span class:list={['font-titulo text-lg font-extrabold tracking-tight text-tinta', cls]}>
-    {site.nomeCurto}<span class="text-primaria">.</span>
+    O {site.nomeCurto}<span class="text-primaria">.</span>
   </span>
 )}

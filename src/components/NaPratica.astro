@@ -1,0 +1,49 @@
+---
+import { site, waLink } from '../lib/site';
+import Icone from './Icone.astro';
+---
+{site.videoTreino && (
+  <section id="na-pratica" class="secao">
+    <div class="container-site grid items-center gap-12 md:grid-cols-[2fr_3fr] md:gap-20">
+      <div class="mx-auto w-full max-w-[340px]" data-revelar>
+        <video
+          src={site.videoTreino}
+          aria-label={site.videoTreinoAlt}
+          muted
+          loop
+          playsinline
+          preload="metadata"
+          width="360"
+          height="640"
+          class="aspect-[9/16] w-full rounded-3xl bg-tinta object-cover shadow-xl"
+          data-video-auto
+        ></video>
+      </div>
+      <div data-revelar>
+        <p class="rotulo">Na prática</p>
+        <h2 class="titulo-secao">Do seu lado em cada série.</h2>
+        <p class="mt-6 max-w-lg text-[17px] leading-relaxed">
+          Corrijo a técnica, cuido da sua segurança e dou aquela ajuda na hora certa
+          pra você ir além do que iria sozinho, sem se machucar.
+        </p>
+        <a href={waLink()} target="_blank" rel="noopener" class="btn-primario mt-8" data-wa="na-pratica">
+          <Icone nome="whatsapp" /> Quero treinar assim
+        </a>
+      </div>
+    </div>
+  </section>
+)}
+
+<script>
+  // Toca só quando aparece na tela (e pausa ao sair); respeita reduced-motion.
+  const reduz = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  document.querySelectorAll<HTMLVideoElement>('[data-video-auto]').forEach((v) => {
+    if (reduz || !('IntersectionObserver' in window)) {
+      v.controls = true;
+      return;
+    }
+    new IntersectionObserver(([e]) => (e.isIntersecting ? v.play().catch(() => (v.controls = true)) : v.pause()), {
+      threshold: 0.4,
+    }).observe(v);
+  });
+</script>

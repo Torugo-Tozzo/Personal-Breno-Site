@@ -2,7 +2,7 @@
   "nome": "Breno Amorim",
   "nomeCurto": "Breno",
   "titulo": "Personal Trainer",
-  "cidade": "___",
+  "cidade": "Ribeirão Preto",
   "cref": "000000-G/SP",
   "crefVerificacao": "",
   "whatsapp": "5516996282040",
@@ -17,11 +17,18 @@
   "hero": {
     "frase": "Treino individual baseado em evidência científica, onde for melhor pra você.",
     "sub": "Mestre em Ciências pela USP · Academia ou na sua casa",
-    "foto": "breno/hero.jpg",
+    "foto": "breno/retrato.jpg",
     "fotoAlt": "Breno, personal trainer"
   },
-  "sobreFoto": "breno/treino.jpg",
-  "sobreFotoAlt": "Breno orientando um aluno durante o treino",
+  "sobreFoto": "breno/avaliacao.jpg",
+  "sobreFotoAlt": "Breno fazendo a avaliação física de um aluno",
+  "videoTreino": "/videos/supino.mp4",
+  "videoTreinoAlt": "Breno auxiliando um aluno no supino",
+  "evolucaoFotos": [
+    { "foto": "evolucao/1-inicio.jpg", "legenda": "Início" },
+    { "foto": "evolucao/2-caminho.jpg", "legenda": "No caminho" },
+    { "foto": "evolucao/3-hoje.jpg", "legenda": "Hoje" }
+  ],
   "especialidades": [
     "Hipertrofia",
     "Emagrecimento",

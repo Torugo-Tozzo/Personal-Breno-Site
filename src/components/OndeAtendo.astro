@@ -1,5 +1,5 @@
 ---
-import locais from '../content/locais.json';
+import { locais } from '../lib/locais';
 import Icone from './Icone.astro';
 const dadosMapa = JSON.stringify({ academias: locais.academias, regioes: locais.regioes, centro: locais.centroMapa });
 const gmaps = (a: { nome: string; endereco: string }) =>
@@ -16,17 +16,17 @@ const gmaps = (a: { nome: string; endereco: string }) =>
       <div class="rounded-3xl border border-linha bg-white p-7" data-revelar>
         <span class="flex size-11 items-center justify-center rounded-full bg-primaria/10 text-primaria"><Icone nome="pin" class="size-6" /></span>
         <h3 class="mt-5 text-xl font-bold">Na academia</h3>
-        <p class="mt-2 leading-relaxed">Treino com você nas academias parceiras, com toda a estrutura de equipamentos.</p>
+        <p class="mt-2 leading-relaxed">Treino com você nas unidades da Pacer em Ribeirão Preto, com toda a estrutura de equipamentos.</p>
       </div>
       <div class="rounded-3xl border border-linha bg-white p-7" data-revelar>
         <span class="flex size-11 items-center justify-center rounded-full bg-primaria/10 text-primaria"><Icone nome="casa" class="size-6" /></span>
         <h3 class="mt-5 text-xl font-bold">Na sua casa</h3>
-        <p class="mt-2 leading-relaxed">Vou até você nas regiões marcadas no mapa. Levo o material e adapto o treino ao espaço.</p>
+        <p class="mt-2 leading-relaxed">Também vou até você, dependendo da localização. Levo o material e adapto o treino ao espaço.</p>
       </div>
     </div>
 
     <div class="relative mt-6 overflow-hidden rounded-3xl border border-linha bg-[#eceae4]" data-revelar>
-      <div id="mapa" class="h-[380px] w-full md:h-[480px]" data-mapa={dadosMapa} role="region" aria-label="Mapa com academias e regiões atendidas. A lista em texto está logo abaixo."></div>
+      <div id="mapa" class="h-[380px] w-full md:h-[480px]" data-mapa={dadosMapa} role="region" aria-label="Mapa com as academias onde atendo. A lista em texto está logo abaixo."></div>
     </div>
 
     <div class="mt-10 grid gap-8 md:grid-cols-2">
@@ -43,9 +43,13 @@ const gmaps = (a: { nome: string; endereco: string }) =>
       </div>
       <div>
         <h3 class="text-sm font-semibold tracking-wide text-tinta uppercase">Atendimento em casa</h3>
-        <ul class="mt-3 space-y-3">
-          {locais.regioes.map((r) => <li class="text-tinta">{r.nome}</li>)}
-        </ul>
+        {locais.regioes.length > 0 ? (
+          <ul class="mt-3 space-y-3">
+            {locais.regioes.map((r) => <li class="text-tinta">{r.nome}</li>)}
+          </ul>
+        ) : (
+          <p class="mt-3 leading-relaxed text-tinta">{locais.atendimentoCasa}</p>
+        )}
       </div>
     </div>
   </div>
